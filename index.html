@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Happy New Year 2026!</title>
+    <link rel="stylesheet" href="assi/style.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="controls">
+        <button class="control-btn" id="themeBtn" title="Toggle Theme">🌙</button>
+        <button class="control-btn" id="musicBtn" title="Toggle Music">🔊</button>
+    </div>
+
+    <div class="intensity-control">
+        <label for="intensitySlider">Particle Intensity</label>
+        <input type="range" id="intensitySlider" min="0.5" max="3" step="0.1" value="3" title="Adjust particle effects intensity">
+    </div>
+
+    <div class="container">
+        <h1 class="greeting">Happy New Year!</h1>
+        <p class="year">2026</p>
+        
+        <div class="countdown">
+            <div class="countdown-title">Time Until This Year</div>
+            <div class="countdown-box">
+                <div class="time-unit">
+                    <div class="time-value" id="days">365</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="hours">24</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">60</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">60</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <p class="message">I wish you a joyous New Year filled with happiness, prosperity, unforgettable moments, and the fulfillment all your dreams! 🎉✨</p>
+    </div>
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="assi/0101.MP3" type="audio/mpeg">
+    </audio>
+    <div class="confetti" id="confetti"></div>
+    <div class="firecrackers" id="firecrackers"></div>
+    <div class="trails" id="trails"></div>
+    <div id="oneDayBanner" class="one-day-banner">Only 1 day left — get ready!</div>
+    <div id="playOverlay" class="play-overlay hidden" aria-hidden="true">
+        <button id="playBtn" class="play-btn" aria-label="Play celebration">Tap to Celebrate 🎆</button>
+    </div>
+    <script src="assi/script.js"></script>
+</body>
+</html>

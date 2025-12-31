@@ -1,0 +1,430 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+    touch-action: manipulation;
+    transition: background 0.5s ease;
+}
+
+body.dark-mode {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+.controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 200;
+}
+
+.control-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
+.intensity-control {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    color: white;
+    z-index: 200;
+}
+
+.intensity-control label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.intensity-control input {
+    width: 150px;
+    cursor: pointer;
+}
+
+.container {
+    text-align: center;
+    color: white;
+    z-index: 10;
+    position: relative;
+    padding: 40px 20px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    max-width: 600px;
+    width: 100%;
+    animation: slideUp 1s ease-out;
+}
+
+body.dark-mode .container {
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.greeting {
+    font-size: clamp(2rem, 8vw, 4.5rem);
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease infinite, bounce 2s ease-in-out infinite;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.year {
+    font-size: clamp(2.5rem, 12vw, 5rem);
+    font-weight: 900;
+    margin-bottom: 20px;
+    animation: scaleInBounce 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: #feca57;
+    text-shadow: 0 0 30px rgba(254, 202, 87, 0.8);
+}
+
+.message {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    margin-top: 30px;
+    animation: slideUp 1s ease-out 0.5s both;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+.countdown {
+    margin: 30px 0;
+    animation: slideUp 1s ease-out 0.8s both;
+}
+
+.countdown-title {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+.countdown-box {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 20px);
+    flex-wrap: wrap;
+}
+
+.time-unit {
+    background: rgba(255, 255, 255, 0.15);
+    padding: clamp(10px, 2vw, 15px) clamp(15px, 3vw, 20px);
+    border-radius: 10px;
+    min-width: clamp(55px, 15vw, 70px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.time-value {
+    font-size: clamp(1.2rem, 4vw, 1.8rem);
+    font-weight: bold;
+    color: #feca57;
+}
+
+.time-label {
+    font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+    opacity: 0.8;
+    margin-top: 5px;
+}
+
+.buttons {
+    display: none;
+}
+
+.btn {
+    padding: clamp(10px, 2vw, 12px) clamp(20px, 4vw, 30px);
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff6b6b, #ff9ff3);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+}
+
+.btn-primary:hover,
+.btn-primary:active {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-secondary:hover,
+.btn-secondary:active {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-3px);
+}
+
+.btn-secondary:active {
+    transform: scale(0.95);
+}
+
+#autoBtn {
+    background: linear-gradient(45deg, #00d4ff, #00fa9a);
+    border: none;
+}
+
+#autoBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+#firecrackerBtn.active {
+    animation: shake 0.3s ease-in-out;
+}
+
+.confetti,
+.firecrackers,
+.trails {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+.firecracker {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.trail {
+    position: fixed;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 8px currentColor;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes scaleInBounce {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-5px) rotate(-2deg); }
+    50% { transform: translateX(5px) rotate(2deg); }
+    75% { transform: translateX(-5px) rotate(-2deg); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px currentColor; }
+    50% { box-shadow: 0 0 20px currentColor; }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 30px 15px;
+        border-radius: 15px;
+    }
+    
+    .buttons {
+        gap: 10px;
+    }
+    
+    .countdown-box {
+        gap: 8px;
+    }
+
+    .controls {
+        top: 10px;
+        right: 10px;
+        gap: 5px;
+    }
+
+    .intensity-control {
+        bottom: 10px;
+        left: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 10px;
+    }
+    
+    .buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* One-day banner */
+.one-day-banner {
+    position: fixed;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%) translateY(-100%);
+    background: linear-gradient(90deg, #ff9ff3, #feca57, #45b7d1);
+    color: #111;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 300;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.4s ease;
+    pointer-events: none;
+}
+.one-day-banner.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    animation: pulse 1.6s infinite;
+}
+
+/* Play overlay for dramatic autoplay fallback */
+.play-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.45);
+    z-index: 1000;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.play-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.play-btn {
+    background: linear-gradient(90deg, #ff6b6b, #ff9ff3, #feca57);
+    border: none;
+    color: #111;
+    padding: 18px 28px;
+    font-size: 1.25rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    cursor: pointer;
+    font-weight: 800;
+}
+.play-btn:active { transform: scale(0.98); }
+
+/* Big rocket firecracker */
+.big-firecracker {
+    position: fixed;
+    width: 12px;
+    height: 28px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #fff176, #ff6b6b);
+    box-shadow: 0 6px 18px rgba(255, 107, 107, 0.6), inset 0 -6px 12px rgba(0,0,0,0.15);
+    pointer-events: none;
+    transform-origin: center bottom;
+    z-index: 400;
+}
+
+/* Celebration tiny particles */
+.celebration-particle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 8px currentColor;
+    z-index: 350;
+}
